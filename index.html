@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TLE Website - Grade 8 Industrial Arts</title>
+
+<style>
+
+/* GENERAL & COLOR PALETTE */
+:root {
+    --navy: #292e70;
+    --navy-dark: #1b1f4e;
+    --gold: #d6c000;
+    --gold-bright: #f5df2c;
+    --gold-hover: #b8a500;
+    --amber-text: #633f00;
+    --bg-page: #f4f6fb;
+    --bg-card: #ffffff;
+    --bg-soft: #f8f9fc;
+    --bg-activity: #fffdf0;
+    --text-main: #1f2430;
+    --text-muted: #525b70;
+    --border-light: #e1e6f0;
+    --safe-green: #1e7e34;
+    --safe-bg: #eaf6ed;
+    --warn-amber: #8a5300;
+    --warn-bg: #fff6e5;
+    --danger-red: #a61b29;
+    --danger-bg: #fdecee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.65;
+}
+
+.page-wrapper {
+    max-width: 1260px;
+    margin: 14px auto;
+    background: var(--bg-card);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(27, 31, 78, 0.12);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #373e94 100%);
+    color: white;
+    text-align: center;
+    padding: 32px 20px 28px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.logo-frame {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+header img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+header h1 {
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+header h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--gold-bright);
+}
+
+header h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    opacity: 0.95;
+}
+
+header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* NAVIGATION */
+.topnav {
+    background: var(--gold);
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 12px;
+    border-bottom: 2px solid var(--gold-hover);
+}
+
+.topnav > li {
+    position: relative;
+}
+
+.topnav > li > a {
+    display: block;
+    padding: 14px 20px;
+    color: var(--amber-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.topnav > li > a:hover {
+    background: var(--gold-hover);
+    color: #3a2400;
+}
+
+/* WIDER DROPDOWN FOR EASY STUDENT ACCESS */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fffdf2;
+    min-width: 340px;
+    max-width: 92vw;
+    z-index: 20;
+    border: 1px solid var(--gold);
+    border-top: 4px solid var(--navy);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 28px rgba(27, 31, 78, 0.2);
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 14px 20px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 1px solid #f0ead2;
+    transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content a:hover {
+    background: var(--gold);
+    color: var(--amber-text);
+    padding-left: 24px;
+    font-weight: 700;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* MAIN CONTAINER */
+.container {
+    display: flex;
+    flex-direction: row;
+    background: var(--bg-card);
+    min-height: 480px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    padding: 22px 16px;
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border-light);
+}
+
+.sidebar-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 14px;
+    background: var(--gold);
+    color: var(--amber-text);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.sidebar a:hover {
+    background: var(--navy);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* CONTENT */
+#content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px 34px;
+    font-size: 15.5px;
+}
+
+#content h2 {
+    font-size: 26px;
+    margin-bottom: 16px;
+    color: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#content h3 {
+    font-size: 19px;
+    margin: 20px 0 10px 0;
+    color: var(--navy);
+}
+
+#content h4 {
+    font-size: 16px;
+    margin: 12px 0 6px 0;
+    color: var(--amber-text);
+}
+
+#content p {
+    margin-bottom: 12px;
+}
+
+#content ul, #content ol {
+    margin: 8px 0 14px 24px;
+}
+
+#content li {
+    margin-bottom: 6px;
+}
+
+/* VISUAL DIAGRAMS & CARDS */
+.badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--amber-text);
+    margin-bottom: 8px;
+}
+
+.badge-navy {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+.card-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-light);
+    border-left: 5px solid var(--navy);
+    padding: 18px 22px;
+    margin: 16px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(27, 31, 78, 0.04);
+}
+
+.math-example-box {
+    background: #ffffff;
+    border: 1px solid #d5dcef;
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.activity-box {
+    background: var(--bg-activity);
+    border: 1px solid #ead97a;
+    border-left: 5px solid var(--gold);
+    padding: 18px 22px;
+    margin: 16px 0;
+    border-radius: 10px;
+}
+
+.safety-banner {
+    background: var(--warn-bg);
+    border: 1px solid #f0cb86;
+    border-left: 5px solid #d98200;
+    color: var(--warn-amber);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 16px 0;
+    font-size: 14.5px;
+}
+
+.formula-box {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 14px 0;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+.formula-sub {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gold-bright);
+    margin-top: 6px;
+}
+
+/* FLOW / COMPARISON GRIDS */
+.flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.flow-step {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.flow-step.gold-top {
+    border-top-color: var(--gold);
+}
+
+.step-num {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.sense-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.sense-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.sense-title {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.svg-diagram {
+    width: 100%;
+    max-width: 780px;
+    height: auto;
+    display: block;
+    margin: 16px auto;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    background: #ffffff;
+    padding: 8px;
+}
+
+.diagram-caption {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: -8px;
+    margin-bottom: 14px;
+}
+
+/* TABLE STYLING */
+.lesson-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.lesson-table th, .lesson-table td {
+    border: 1px solid var(--border-light);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14.5px;
+}
+
+.lesson-table th {
+    background: var(--navy);
+    color: white;
+    font-weight: 600;
+}
+
+/* INTERACTIVE QUIZ STYLING */
+.quiz-section-title {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    margin: 20px 0 12px;
+}
+
+.quiz-question {
+    background: var(--bg-soft);
+    border: 1px solid var(--border-light);
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+.quiz-question select, .quiz-question input[type="number"], .quiz-question input[type="text"] {
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-family: inherit;
+    font-size: 14.5px;
+    border: 1px solid #b8c2d8;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text-main);
+    max-width: 100%;
+}
+
+.quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+    background: var(--navy-dark);
+    transform: translateY(-1px);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--amber-text);
+    border: 1px solid var(--gold-hover);
+}
+
+.btn-gold:hover {
+    background: var(--gold-hover);
+    color: #3a2400;
+}
+
+.score-result {
+    margin-top: 16px;
+    padding: 14px 16px;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.answer-key-box {
+    display: none;
+    margin-top: 18px;
+    background: #fffdf0;
+    border: 1px solid #ead97a;
+    border-left: 5px solid var(--gold);
+    padding: 18px 22px;
+    border-radius: 10px;
+}
+
+.answer-key-box h3 {
+    margin-top: 0;
+    color: var(--navy);
+}
+
+.answer-key-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px 20px;
+    margin-top: 10px;
+}
+
+.answer-key-item {
+    padding: 6px 10px;
+    background: #ffffff;
+    border: 1px solid #f0e4a8;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* MEMBERS */
+.member-list {
+    list-style: none;
+    margin-left: 0 !important;
+}
+
+.member-list li {
+    margin: 12px 0;
+}
+
+.member-list a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.member-list a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+    background: var(--navy-dark);
+    color: white;
+    text-align: center;
+    padding: 24px 16px;
+    border-top: 4px solid var(--gold);
+    font-size: 14px;
+}
+
+footer p {
+    margin: 4px 0;
+    opacity: 0.92;
+}
+
+/* MOBILE */
+@media screen and (max-width: 720px) {
+    .page-wrapper {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .logo-frame {
+        width: 105px;
+        height: 105px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .topnav > li > a {
+        padding: 11px 13px;
+        font-size: 13.5px;
+    }
+
+    .dropdown-content {
+        min-width: 280px;
+    }
+
+    .dropdown-content a {
+        padding: 13px 16px;
+        font-size: 14px;
+    }
+
+    .container {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 142px;
+        padding: 14px 8px;
+    }
+
+    .sidebar-label {
+        font-size: 10px;
+    }
+
+    .sidebar a {
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+
+    #content {
+        padding: 20px 14px;
+        font-size: 14.5px;
+    }
+
+    #content h2 {
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+<!-- HEADER -->
+<header>
+
+<div class="logo-frame">
+    <img src="s.jpg" alt="School Logo">
+</div>
+
+<h1>ICT10-2026-2027</h1>
+
+<h2>Technology &amp; Livelihood Education &mdash; Grade 8 Industrial Arts</h2>
+
+<h4>Santo Domingo Integrated High School</h4>
+
+<p>Batang Santo likas na mabait, matalino, at aktibo!</p>
+
+</header>
+
+<!-- NAVIGATION BAR -->
+<ul class="topnav">
+
+<li>
+<a onclick="showHome()">Home</a>
+</li>
+
+<li class="dropdown">
+<a href="javascript:void(0)">Guide Card &#9662;</a>
+<div class="dropdown-content">
+<a onclick="loadSection('guide')">Guide &amp; Visual Map</a>
+<a onclick="loadSection('contents')">Contents (Module Outline)</a>
+<a onclick="loadSection('information')">Information (Full Lessons &amp; Math)</a>
+<a onclick="loadSection('activity')">Activity (Set A: Items 1&ndash;7)</a>
+<a onclick="loadSection('assessments')">Assessments (Set B: Items 8&ndash;15)</a>
+<a onclick="loadSection('enrichment')">Enrichment Activities (Set C: Items 16&ndash;20)</a>
+</div>
+</li>
+
+<li class="dropdown">
+<a href="javascript:void(0)">Assessment &#9662;</a>
+<div class="dropdown-content">
+<a onclick="loadSection('interactive-quiz')">Interactive Quiz &amp; Cost Math (1&ndash;25)</a>
+<a onclick="loadSection('assessments')">Written &amp; Troubleshooting Tasks</a>
+</div>
+</li>
+
+<li class="dropdown">
+<a href="javascript:void(0)">Enrichment &#9662;</a>
+<div class="dropdown-content">
+<a onclick="loadSection('enrichment')">Group, Home &amp; Project Tasks</a>
+</div>
+</li>
+
+<li class="dropdown">
+<a href="javascript:void(0)">About &#9662;</a>
+<div class="dropdown-content">
+<a onclick="showAbout()">List of Members</a>
+</div>
+</li>
+
+</ul>
+
+<!-- SIDEBAR AND CONTENT -->
+<div class="container">
+
+<nav class="sidebar">
+<div class="sidebar-label">Standards &amp; Guides</div>
+<ul>
+
+<li>
+<a onclick="loadContent('performance')">
+Performance Standard
+</a>
+</li>
+
+<li>
+<a onclick="loadContent('content')">
+Content Standard
+</a>
+</li>
+
+<li>
+<a onclick="loadContent('competencies')">
+Learning Competencies
+</a>
+</li>
+
+<li>
+<a onclick="loadContent('references')">
+References
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="content">
+
+<span class="badge">Grade 8 Industrial Arts</span>
+<h2>Welcome Grade 8 Learners!</h2>
+
+<h3>Technology &amp; Livelihood Education &mdash; Industrial Arts</h3>
+
+<p>
+Welcome to our learning website! Here you can learn how technicians find problems safely, fix simple faults step by step, and estimate fair repair costs.
+</p>
+
+<div class="safety-banner">
+    <strong>Learner Safety Reminder:</strong> Always ask a teacher, parent, or guardian before testing tools or appliances. Never touch live electrical wires, open high-voltage boxes, or inspect hot/running engines.
+</div>
+
+<!-- VISUAL ROADMAP SVG -->
+<svg class="svg-diagram" viewBox="0 0 760 150" role="img" aria-label="Visual Learning Path: Simple Diagnostics, Simple Troubleshooting, and Repair Service Costs">
+    <rect x="12" y="18" width="225" height="114" rx="12" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+    <circle cx="42" cy="46" r="14" fill="#292e70"/>
+    <text x="42" y="51" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">1</text>
+    <text x="66" y="50" fill="#292e70" font-size="14" font-weight="bold">Simple Diagnostics</text>
+    <text x="26" y="78" fill="#333b4d" font-size="12.5">Spot the symptom &amp; find</text>
+    <text x="26" y="96" fill="#333b4d" font-size="12.5">the root cause safely first.</text>
+    <text x="26" y="118" fill="#633f00" font-size="11.5" font-weight="bold">Look &bull; Listen &bull; Feel &bull; Smell</text>
+
+    <polygon points="246,75 262,65 262,85" fill="#d6c000" transform="rotate(180 254 75)"/>
+
+    <rect x="268" y="18" width="225" height="114" rx="12" fill="#fffdf0" stroke="#d6c000" stroke-width="2"/>
+    <circle cx="298" cy="46" r="14" fill="#d6c000"/>
+    <text x="298" y="51" text-anchor="middle" fill="#633f00" font-size="13" font-weight="bold">2</text>
+    <text x="322" y="50" fill="#292e70" font-size="14" font-weight="bold">Simple Troubleshooting</text>
+    <text x="282" y="78" fill="#333b4d" font-size="12.5">Apply a safe, minor fix</text>
+    <text x="282" y="96" fill="#333b4d" font-size="12.5">with right tools &amp; PPE.</text>
+    <text x="282" y="118" fill="#1e7e34" font-size="11.5" font-weight="bold">Safe Fix vs. Call a Pro</text>
+
+    <polygon points="502,75 518,65 518,85" fill="#d6c000" transform="rotate(180 510 75)"/>
+
+    <rect x="524" y="18" width="224" height="114" rx="12" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+    <circle cx="554" cy="46" r="14" fill="#292e70"/>
+    <text x="554" y="51" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">3</text>
+    <text x="578" y="50" fill="#292e70" font-size="14" font-weight="bold">Repair Service Cost</text>
+    <text x="538" y="78" fill="#333b4d" font-size="12.5">Add parts, labor &amp; shop fee.</text>
+    <text x="538" y="96" fill="#333b4d" font-size="12.5">Decide: Repair or Replace?</text>
+    <text x="538" y="118" fill="#292e70" font-size="11.5" font-weight="bold">Fair &amp; Clear Estimates</text>
+</svg>
+<div class="diagram-caption">Visual Guide: How Industrial Arts technicians move from checking the problem to fixing safely and estimating cost.</div>
+
+<div class="card-box">
+    <h4>How to Use This Module:</h4>
+    <ul>
+        <li><strong>Left Sidebar:</strong> Check the Performance Standard, Content Standard, Learning Competencies, and References.</li>
+        <li><strong>Guide Card Menu:</strong> Read the complete lessons and work through <strong>20 Grade 8 activities</strong>.</li>
+        <li><strong>Assessment &amp; Enrichment:</strong> Try the 25-item interactive quiz &amp; cost math, written tasks, and group/home activities.</li>
+    </ul>
+</div>
+
+</main>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+<p>&copy; SDIHS - Grade 10</p>
+<p>&copy; Jeffrey V. Reformado</p>
+<p>&copy; Jerson Renz D. Jamito</p>
+
+</footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function showHome() {
+    document.getElementById("content").innerHTML = `
+        <span class="badge">Grade 8 Industrial Arts</span>
+        <h2>Welcome Grade 8 Learners!</h2>
+        <h3>Technology &amp; Livelihood Education &mdash; Industrial Arts</h3>
+        <p>
+        Welcome to our learning website! Here you can learn how technicians find problems safely, fix simple faults step by step, and estimate fair repair costs.
+        </p>
+        <div class="safety-banner">
+            <strong>Learner Safety Reminder:</strong> Always ask a teacher, parent, or guardian before testing tools or appliances. Never touch live electrical wires, open high-voltage boxes, or inspect hot/running engines.
+        </div>
+        <svg class="svg-diagram" viewBox="0 0 760 150" role="img" aria-label="Visual Learning Path">
+            <rect x="12" y="18" width="225" height="114" rx="12" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+            <circle cx="42" cy="46" r="14" fill="#292e70"/>
+            <text x="42" y="51" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">1</text>
+            <text x="66" y="50" fill="#292e70" font-size="14" font-weight="bold">Simple Diagnostics</text>
+            <text x="26" y="78" fill="#333b4d" font-size="12.5">Spot the symptom &amp; find</text>
+            <text x="26" y="96" fill="#333b4d" font-size="12.5">the root cause safely first.</text>
+            <text x="26" y="118" fill="#633f00" font-size="11.5" font-weight="bold">Look &bull; Listen &bull; Feel &bull; Smell</text>
+
+            <polygon points="246,75 262,65 262,85" fill="#d6c000" transform="rotate(180 254 75)"/>
+
+            <rect x="268" y="18" width="225" height="114" rx="12" fill="#fffdf0" stroke="#d6c000" stroke-width="2"/>
+            <circle cx="298" cy="46" r="14" fill="#d6c000"/>
+            <text x="298" y="51" text-anchor="middle" fill="#633f00" font-size="13" font-weight="bold">2</text>
+            <text x="322" y="50" fill="#292e70" font-size="14" font-weight="bold">Simple Troubleshooting</text>
+            <text x="282" y="78" fill="#333b4d" font-size="12.5">Apply a safe, minor fix</text>
+            <text x="282" y="96" fill="#333b4d" font-size="12.5">with right tools &amp; PPE.</text>
+            <text x="282" y="118" fill="#1e7e34" font-size="11.5" font-weight="bold">Safe Fix vs. Call a Pro</text>
+
+            <polygon points="502,75 518,65 518,85" fill="#d6c000" transform="rotate(180 510 75)"/>
+
+            <rect x="524" y="18" width="224" height="114" rx="12" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+            <circle cx="554" cy="46" r="14" fill="#292e70"/>
+            <text x="554" y="51" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">3</text>
+            <text x="578" y="50" fill="#292e70" font-size="14" font-weight="bold">Repair Service Cost</text>
+            <text x="538" y="78" fill="#333b4d" font-size="12.5">Add parts, labor &amp; shop fee.</text>
+            <text x="538" y="96" fill="#333b4d" font-size="12.5">Decide: Repair or Replace?</text>
+            <text x="538" y="118" fill="#292e70" font-size="11.5" font-weight="bold">Fair &amp; Clear Estimates</text>
+        </svg>
+        <div class="diagram-caption">Visual Guide: How Industrial Arts technicians move from checking the problem to fixing safely and estimating cost.</div>
+        <div class="card-box">
+            <h4>How to Use This Module:</h4>
+            <ul>
+                <li><strong>Left Sidebar:</strong> Check the Performance Standard, Content Standard, Learning Competencies, and References.</li>
+                <li><strong>Guide Card Menu:</strong> Read the complete lessons and work through <strong>20 Grade 8 activities</strong>.</li>
+                <li><strong>Assessment &amp; Enrichment:</strong> Try the 25-item interactive quiz &amp; cost math, written tasks, and group/home activities.</li>
+            </ul>
+        </div>
+    `;
+}
+
+function showAbout() {
+    document.getElementById("content").innerHTML = `
+        <span class="badge">Project Team</span>
+        <h2>List of Members</h2>
+        <p>Meet the members of our group:</p>
+        <div class="card-box">
+            <ul class="member-list">
+                <li><a href="https://www.facebook.com/profile.php?id=61583993122594" target="_blank">Member 1 &mdash; Jeffrey V. Reformado (Facebook)</a></li>
+                <li><a href="https://www.facebook.com/share/19hFwMGwX8/" target="_blank">Member 2 &mdash; Jerson Renz D. Jamito (Facebook)</a></li>
+            </ul>
+        </div>
+    `;
+}
+
+function loadContent(section) {
+    const content = document.getElementById("content");
+
+    if (section === "performance") {
+        content.innerHTML = `
+            <span class="badge badge-navy">Curriculum Standard</span>
+            <h2>Performance Standard</h2>
+            <div class="card-box">
+                <p>The learners perform simple diagnostics and simple troubleshooting in industrial arts services.</p>
+            </div>
+        `;
+    }
+    else if (section === "content") {
+        content.innerHTML = `
+            <span class="badge badge-navy">Curriculum Standard</span>
+            <h2>Content Standard</h2>
+            <div class="card-box">
+                <p>&bull; Demonstrate an understanding of the concepts and principles in performing simple diagnostics and simple troubleshooting in industrial arts services.</p>
+                <h3>Diagnostics and Troubleshooting in Industrial Arts Services</h3>
+                <div class="flow-grid">
+                    <div class="flow-step">
+                        <h4>Construction Services</h4>
+                        <p>Woodwork, metal works, masonry, construction painting, plumbing, tile setting.</p>
+                    </div>
+                    <div class="flow-step gold-top">
+                        <h4>Electrical-Electronics Services</h4>
+                        <p>Electronics product assembly and services, electrical installation and maintenance, domestic refrigeration and air conditioning services.</p>
+                    </div>
+                    <div class="flow-step">
+                        <h4>Automotive &amp; Small Engine</h4>
+                        <p>Automotive servicing, motorcycle/small engine servicing.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    else if (section === "competencies") {
+        content.innerHTML = `
+            <span class="badge badge-navy">Curriculum Standard</span>
+            <h2>Learning Competencies</h2>
+            <div class="card-box">
+                <p>The learners:</p>
+                <ol start="5">
+                    <li>discuss simple diagnostics in industrial arts services</li>
+                    <li>perform simple troubleshooting in industrial arts services</li>
+                    <li>discuss repair service cost in industrial arts</li>
+                </ol>
+            </div>
+        `;
+    }
+    else if (section === "references") {
+        content.innerHTML = `
+            <span class="badge badge-navy">Sources</span>
+            <h2>References</h2>
+            <div class="card-box">
+                <p>Learning resources and references:</p>
+                <ul>
+                    <li>MATATAG Curriculum: EPP/TLE (Grades 4&ndash;10)</li>
+                    <li>Department of Education Learning Materials</li>
+                    <li>TLE Learning Modules</li>
+                    <li>Classroom Discussions and Activities</li>
+                </ul>
+            </div>
+        `;
+    }
+}
+
+function loadSection(page) {
+    const content = document.getElementById("content");
+
+    if (page === "guide") {
+        content.innerHTML = `
+            <span class="badge">Guide Card</span>
+            <h2>Learning Goals &amp; Visual Guide</h2>
+            <p>Welcome to your Grade 8 Industrial Arts learning guide! Here is what you will master:</p>
+
+            <div class="flow-grid">
+                <div class="flow-step">
+                    <span class="step-num">1</span>
+                    <h4>Spot &amp; Diagnose</h4>
+                    <p>Tell the difference between a <em>symptom</em> (what you notice) and a <em>root cause</em> (why it happens).</p>
+                </div>
+                <div class="flow-step gold-top">
+                    <span class="step-num">2</span>
+                    <h4>Troubleshoot Safely</h4>
+                    <p>Fix minor faults using proper tools and PPE&mdash;and know when to stop and ask a teacher or pro.</p>
+                </div>
+                <div class="flow-step">
+                    <span class="step-num">3</span>
+                    <h4>Estimate Fair Cost</h4>
+                    <p>Add parts, labor, and shop fees, and decide if repairing or replacing makes more sense.</p>
+                </div>
+            </div>
+
+            <div class="safety-banner">
+                <strong>Golden Safety Rule:</strong> Always turn off power or water and let hot parts cool down before checking or fixing anything.
+            </div>
+        `;
+    }
+    else if (page === "contents") {
+        content.innerHTML = `
+            <span class="badge">Guide Card</span>
+            <h2>Module Contents</h2>
+            <div class="card-box">
+                <h3>Part I: Thorough Lesson Explanations</h3>
+                <ul>
+                    <li><strong>Lesson 1:</strong> Simple Diagnostics in Industrial Arts Services</li>
+                    <li><strong>Lesson 2:</strong> Simple Troubleshooting in Industrial Arts Services</li>
+                    <li><strong>Lesson 3:</strong> Repair Service Costs &amp; Repair Math (with Worked Examples)</li>
+                </ul>
+                <h3>Part II: Grade 8 Learner Activities (20 Activities + 25-Item Quiz)</h3>
+                <ul>
+                    <li><strong>Set A (Activities 1&ndash;7):</strong> Concept Warm-Up &amp; Simple Diagnostics</li>
+                    <li><strong>Set B (Activities 8&ndash;15):</strong> Simple Troubleshooting, Safety &amp; Repair Cost Math</li>
+                    <li><strong>Set C (Activities 16&ndash;20):</strong> Interactive Stations, Home Audit, Quiz Game, Poster &amp; Case Study</li>
+                    <li><strong>Interactive Quiz &amp; Cost Math (Items 1&ndash;25):</strong> Self-check quiz with Answer Key button</li>
+                </ul>
+            </div>
+        `;
+    }
+    else if (page === "information") {
+        content.innerHTML = `
+            <span class="badge">Information</span>
+            <h2>Thorough Lessons: Diagnostics, Troubleshooting &amp; Repair Math</h2>
+
+            <!-- LESSON 1 -->
+            <div class="card-box">
+                <span class="badge badge-navy">Lesson 1</span>
+                <h3>Simple Diagnostics in Industrial Arts Services</h3>
+                <p><strong>Simple diagnostics</strong> is the step-by-step check done before fixing anything to find out <strong>why</strong> a tool, appliance, fixture, or machine is not working. Checking simple, safe things first saves time and prevents unnecessary damage.</p>
+
+                <!-- SYMPTOM VS ROOT CAUSE VISUAL -->
+                <svg class="svg-diagram" viewBox="0 0 760 135" role="img" aria-label="Symptom vs Root Cause Diagram">
+                    <rect x="18" y="16" width="320" height="102" rx="10" fill="#fffdf0" stroke="#d6c000" stroke-width="2"/>
+                    <text x="34" y="40" fill="#633f00" font-size="14" font-weight="bold">SYMPTOM (What You Notice)</text>
+                    <text x="34" y="64" fill="#1f2430" font-size="13">&bull; Lamp stays dark when switched on</text>
+                    <text x="34" y="84" fill="#1f2430" font-size="13">&bull; Wooden cabinet door scrapes bottom</text>
+                    <text x="34" y="104" fill="#1f2430" font-size="13">&bull; Small engine sputters or stalls</text>
+
+                    <polygon points="354,67 372,56 372,78" fill="#292e70" transform="rotate(180 363 67)"/>
+
+                    <rect x="388" y="16" width="354" height="102" rx="10" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+                    <text x="404" y="40" fill="#292e70" font-size="14" font-weight="bold">ROOT CAUSE (Why It Happens)</text>
+                    <text x="404" y="64" fill="#1f2430" font-size="13">&bull; Loose bulb, unplugged cord, or tripped breaker</text>
+                    <text x="404" y="84" fill="#1f2430" font-size="13">&bull; Loose hinge screws or swollen wood edge</text>
+                    <text x="404" y="104" fill="#1f2430" font-size="13">&bull; Dirty spark plug, old fuel, or clogged filter</text>
+                </svg>
+                <div class="diagram-caption">Visual Comparison: A symptom is the clue you observe; the root cause is the real fault underneath.</div>
+
+                <h4>Symptom vs. Root Cause</h4>
+                <ul>
+                    <li><strong>Symptom:</strong> What you notice first. Example: a table lamp stays dark when switched on.</li>
+                    <li><strong>Root Cause:</strong> The actual reason behind the symptom. Example: a loose bulb, tripped outlet, or blown fuse.</li>
+                </ul>
+
+                <table class="lesson-table">
+                    <tr>
+                        <th>Situation</th>
+                        <th>Symptom (What You Notice)</th>
+                        <th>Possible Root Cause (Why It Happens)</th>
+                    </tr>
+                    <tr>
+                        <td>Desk Lamp</td>
+                        <td>Lamp stays dark when switched on</td>
+                        <td>Loose bulb, tripped outlet, or blown fuse</td>
+                    </tr>
+                    <tr>
+                        <td>Wooden Cabinet</td>
+                        <td>Door scrapes along the bottom</td>
+                        <td>Loose hinge screws or slight wood swelling</td>
+                    </tr>
+                    <tr>
+                        <td>Small Engine</td>
+                        <td>Hard to start or sputters</td>
+                        <td>Dirty spark plug, stale fuel, or clogged air filter</td>
+                    </tr>
+                </table>
+
+                <h4>Safe Sensory Checks (Only on Safe, Unpowered, Cool Parts)</h4>
+                <div class="sense-grid">
+                    <div class="sense-card">
+                        <div class="sense-title">Look</div>
+                        <p>Cracks, frayed cords, loose screws, leaks, or dirt.</p>
+                    </div>
+                    <div class="sense-card">
+                        <div class="sense-title">Listen</div>
+                        <p>Humming, clicking, rattling, grinding, or squeaking.</p>
+                    </div>
+                    <div class="sense-card">
+                        <div class="sense-title">Feel</div>
+                        <p>Looseness, wobbling, or unusual warmth (never touch live wires or hot engines).</p>
+                    </div>
+                    <div class="sense-card">
+                        <div class="sense-title">Smell</div>
+                        <p>Burning insulation, overheating parts, or fuel odor.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LESSON 2 -->
+            <div class="card-box">
+                <span class="badge badge-navy">Lesson 2</span>
+                <h3>Simple Troubleshooting in Industrial Arts Services</h3>
+                <p><strong>Simple troubleshooting</strong> is carrying out a safe, minor fix once a simple root cause is identified&mdash;such as tightening loose screws, cleaning a dirty contact or spark plug, replacing a worn faucet washer, or lubricating a sticking chain or hinge.</p>
+
+                <!-- SAFETY & PPE VISUAL -->
+                <svg class="svg-diagram" viewBox="0 0 760 130" role="img" aria-label="Safe Troubleshooting Checklist Diagram">
+                    <rect x="16" y="16" width="230" height="98" rx="10" fill="#eaf6ed" stroke="#1e7e34" stroke-width="2"/>
+                    <text x="30" y="40" fill="#1e7e34" font-size="13.5" font-weight="bold">1. Power Off &amp; Cool Down</text>
+                    <text x="30" y="64" fill="#1f2430" font-size="12.5">Unplug cords, shut off water</text>
+                    <text x="30" y="84" fill="#1f2430" font-size="12.5">valves, and let hot engines</text>
+                    <text x="30" y="102" fill="#1f2430" font-size="12.5">cool completely first.</text>
+
+                    <rect x="265" y="16" width="230" height="98" rx="10" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+                    <text x="279" y="40" fill="#292e70" font-size="13.5" font-weight="bold">2. Right Tool &amp; PPE</text>
+                    <text x="279" y="64" fill="#1f2430" font-size="12.5">Use proper screwdrivers,</text>
+                    <text x="279" y="84" fill="#1f2430" font-size="12.5">wrenches, and eye/hand</text>
+                    <text x="279" y="102" fill="#1f2430" font-size="12.5">protection for the job.</text>
+
+                    <rect x="514" y="16" width="230" height="98" rx="10" fill="#fdecee" stroke="#a61b29" stroke-width="2"/>
+                    <text x="528" y="40" fill="#a61b29" font-size="13.5" font-weight="bold">3. Know When to Stop</text>
+                    <text x="528" y="64" fill="#1f2430" font-size="12.5">Leave live electrical panels,</text>
+                    <text x="528" y="84" fill="#1f2430" font-size="12.5">fuel leaks near heat, and</text>
+                    <text x="528" y="102" fill="#1f2430" font-size="12.5">complex units to a pro.</text>
+                </svg>
+                <div class="diagram-caption">Visual Safety Guide: Always de-energize/cool down first, use proper tools and PPE, and respect safety limits.</div>
+
+                <h4>Safe Simple Fixes vs. Stop &amp; Get Help</h4>
+                <table class="lesson-table">
+                    <tr>
+                        <th>Safe Simple Fixes (With Tools, PPE &amp; Supervision)</th>
+                        <th>Stop &amp; Get Teacher / Licensed Pro</th>
+                    </tr>
+                    <tr>
+                        <td>Tightening loose screws on cabinet hinges, handles, or chairs</td>
+                        <td>Working inside a live electrical panel box or on exposed high-voltage wiring</td>
+                    </tr>
+                    <tr>
+                        <td>Replacing a worn rubber washer on a cold-water faucet (water shut off)</td>
+                        <td>Fixing fuel leaks near a hot engine, exhaust, or spark</td>
+                    </tr>
+                    <tr>
+                        <td>Cleaning a cool spark plug or lubricating a sticking chain/hinge</td>
+                        <td>Opening pressurized or complex refrigeration/air-conditioning units</td>
+                    </tr>
+                </table>
+
+                <div class="safety-banner">
+                    <strong>Avoid Bad Shortcuts:</strong> Never wrap tape around a loose plug prong, force a stuck wooden door until wood splits, or replace a fuse with foil, wire, or a higher amp rating.
+                </div>
+            </div>
+
+            <!-- LESSON 3 -->
+            <div class="card-box">
+                <span class="badge badge-navy">Lesson 3</span>
+                <h3>Repair Service Costs &amp; Repair Math</h3>
+                <p>A fair repair estimate combines three parts: <strong>Parts/Materials</strong> (replacement components), <strong>Labor/Time</strong> (hours spent diagnosing and fixing multiplied by the hourly rate), and <strong>Shop/Service Fee</strong> (minor consumables, tool wear, or service/travel fee).</p>
+
+                <!-- REPAIR COST BREAKDOWN VISUAL -->
+                <svg class="svg-diagram" viewBox="0 0 760 125" role="img" aria-label="Repair Service Cost Formula Visual">
+                    <rect x="16" y="18" width="165" height="88" rx="10" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+                    <text x="98" y="46" text-anchor="middle" fill="#292e70" font-size="13" font-weight="bold">Parts / Materials</text>
+                    <text x="98" y="70" text-anchor="middle" fill="#333b4d" font-size="12">Switches, screws,</text>
+                    <text x="98" y="88" text-anchor="middle" fill="#333b4d" font-size="12">washers, fuses</text>
+
+                    <text x="196" y="68" text-anchor="middle" fill="#d6c000" font-size="24" font-weight="bold">+</text>
+
+                    <rect x="212" y="18" width="185" height="88" rx="10" fill="#fffdf0" stroke="#d6c000" stroke-width="2"/>
+                    <text x="304" y="46" text-anchor="middle" fill="#633f00" font-size="13" font-weight="bold">Labor / Time</text>
+                    <text x="304" y="70" text-anchor="middle" fill="#333b4d" font-size="12">Hours Worked &times;</text>
+                    <text x="304" y="88" text-anchor="middle" fill="#333b4d" font-size="12">Hourly Rate</text>
+
+                    <text x="412" y="68" text-anchor="middle" fill="#d6c000" font-size="24" font-weight="bold">+</text>
+
+                    <rect x="428" y="18" width="155" height="88" rx="10" fill="#f8f9fc" stroke="#292e70" stroke-width="2"/>
+                    <text x="505" y="46" text-anchor="middle" fill="#292e70" font-size="13" font-weight="bold">Shop / Service Fee</text>
+                    <text x="505" y="70" text-anchor="middle" fill="#333b4d" font-size="12">Consumables, tool</text>
+                    <text x="505" y="88" text-anchor="middle" fill="#333b4d" font-size="12">wear or service</text>
+
+                    <text x="598" y="68" text-anchor="middle" fill="#292e70" font-size="24" font-weight="bold">=</text>
+
+                    <rect x="614" y="18" width="130" height="88" rx="10" fill="#292e70"/>
+                    <text x="679" y="52" text-anchor="middle" fill="#f5df2c" font-size="13" font-weight="bold">TOTAL COST</text>
+                    <text x="679" y="76" text-anchor="middle" fill="#ffffff" font-size="12">Fair Estimate</text>
+                    <text x="679" y="94" text-anchor="middle" fill="#ffffff" font-size="11">in Pesos (&#8369;)</text>
+                </svg>
+                <div class="diagram-caption">Visual Cost Formula: Add parts, labor (hours &times; rate), and shop/service fees to get the total estimate.</div>
+
+                <div class="formula-box">
+                    Total Estimated Cost = Parts/Materials + (Hours &times; Hourly Rate) + Shop/Service Fee
+                </div>
+
+                <h4>Worked Math Examples</h4>
+
+                <div class="math-example-box">
+                    <h4>Example 1: Standard Repair Quote (With Shop Fee)</h4>
+                    <p><strong>Given:</strong> Parts = &#8369;120, Labor = 1.5 hours at &#8369;100/hour, Shop fee = &#8369;30.</p>
+                    <ul>
+                        <li><strong>Step 1 (Labor):</strong> 1.5 &times; &#8369;100 = <strong>&#8369;150</strong></li>
+                        <li><strong>Step 2 (Add all parts):</strong> &#8369;120 + &#8369;150 + &#8369;30 = <strong>&#8369;300</strong></li>
+                    </ul>
+                    <p><strong>Total Estimated Cost:</strong> <strong>&#8369;300</strong></p>
+                </div>
+
+                <div class="math-example-box">
+                    <h4>Example 2: Simple Fix (No Shop Fee)</h4>
+                    <p><strong>Given:</strong> Parts = &#8369;250, Labor = 2 hours at &#8369;120/hour, Shop fee = &#8369;0.</p>
+                    <ul>
+                        <li><strong>Step 1 (Labor):</strong> 2 &times; &#8369;120 = <strong>&#8369;240</strong></li>
+                        <li><strong>Step 2 (Add parts + labor):</strong> &#8369;250 + &#8369;240 + &#8369;0 = <strong>&#8369;490</strong></li>
+                    </ul>
+                    <p><strong>Total Estimated Cost:</strong> <strong>&#8369;490</strong></p>
+                </div>
+
+                <div class="math-example-box">
+                    <h4>Example 3: Finding Maximum Affordable Hours Within a Budget</h4>
+                    <p><strong>Given:</strong> Total budget = &#8369;500, Part = &#8369;180, Labor rate = &#8369;140/hour, Shop fee = &#8369;0.</p>
+                    <ul>
+                        <li><strong>Step 1 (Subtract part from budget):</strong> &#8369;500 &minus; &#8369;180 = <strong>&#8369;320</strong> left for labor.</li>
+                        <li><strong>Step 2 (Divide remaining budget by hourly rate):</strong> &#8369;320 &divide; &#8369;140 = 2.28 hours.</li>
+                    </ul>
+                    <p><strong>Maximum Whole Hours:</strong> <strong>2 hours</strong> (costing &#8369;180 + (2 &times; &#8369;140) = &#8369;460, staying within &#8369;500).</p>
+                </div>
+
+                <div class="math-example-box">
+                    <h4>Example 4: Repair vs. Replace Decision</h4>
+                    <ul>
+                        <li><strong>Repair Example:</strong> A sturdy &#8369;1,200 toolbox needs a &#8369;65 latch and 0.5 hour of labor at &#8369;100/hour (&#8369;65 + &#8369;50 = <strong>&#8369;115</strong>). Repairing makes sense because &#8369;115 is a small share of a sturdy &#8369;1,200 toolbox.</li>
+                        <li><strong>Replace Example:</strong> A &#8369;350 mini-fan has a cracked housing and burnt motor requiring <strong>&#8369;400</strong> in parts and labor. Replacing is smarter because the repair costs more than a new unit and the housing is damaged.</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+    }
+    else if (page === "activity") {
+        content.innerHTML = `
+            <span class="badge">Activities &bull; Set A</span>
+            <h2>Activities (Set A: Concept Warm-Up &amp; Simple Diagnostics)</h2>
+            <p>Write your answers in your TLE notebook or activity sheet.</p>
+
+            <div class="activity-box">
+                <h4>Activity 1: "Spot the Difference" &mdash; Diagnostics (D) vs. Troubleshooting (T)</h4>
+                <p>Label each situation <strong>D</strong> (Simple Diagnostics) or <strong>T</strong> (Simple Troubleshooting):</p>
+                <ol>
+                    <li>Checking why a table lamp won't turn on by testing the bulb and checking if the plug is loose.</li>
+                    <li>Replacing a blown fuse or tightening a loose wire terminal so the lamp works again.</li>
+                    <li>Listening to a small lawnmower engine sputter and inspecting the spark plug for carbon buildup.</li>
+                    <li>Cleaning the spark plug and adjusting the gap so the engine starts smoothly.</li>
+                    <li>Checking why a wooden cabinet door drags on the floor by looking at loose hinge screws.</li>
+                    <li>Tightening the hinge screws and planing a tiny sliver off the bottom edge so the door swings freely.</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 2: Industrial Arts Sector Match-Up</h4>
+                <p>Match each scenario to <strong>Construction Services</strong>, <strong>Electrical-Electronics Services</strong>, or <strong>Automotive &amp; Small Engine Servicing</strong>:</p>
+                <ul>
+                    <li><strong>Scenario A:</strong> A squeaky motorcycle chain or hard-to-pull starter cord on a small engine.</li>
+                    <li><strong>Scenario B:</strong> A wobbly stool leg or a dripping faucet washer.</li>
+                    <li><strong>Scenario C:</strong> A remote control with corroded battery springs or an extension cord with a loose prong.</li>
+                </ul>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 3: Key Terms Decode (Fill-in-the-Blanks)</h4>
+                <p><em>Word Bank:</em> Symptom, Root Cause, Preventive Check, Repair Cost, Safety First, Tool Selection</p>
+                <ol>
+                    <li>A flickering light bulb is a __________; a loose bulb socket is the __________.</li>
+                    <li>Always turn off power or let a hot engine cool down before inspecting&mdash;this follows __________.</li>
+                    <li>Using a screwdriver instead of a chisel to pry open a paint can is poor __________.</li>
+                    <li>Adding parts, labor, and a fair fee helps estimate the __________.</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 4: Symptom-to-Cause Detective Cards</h4>
+                <p>Write <strong>two possible causes</strong> (starting with the simplest check) for each problem:</p>
+                <ol>
+                    <li><strong>Construction:</strong> A wooden drawer sticks and won't slide smoothly.</li>
+                    <li><strong>Electrical-Electronics:</strong> A flashlight is dim even after putting in batteries.</li>
+                    <li><strong>Automotive / Small Engine:</strong> A small engine is hard to start in the morning.</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 5: "What Do I Check First?" (Order the Steps 1&ndash;4)</h4>
+                <p><em>Case: Electric fan hums, blades do not spin (unplug first!)</em></p>
+                <ul>
+                    <li>[ ] Check if dust/hair is blocking the shaft or if the blades are obstructed.</li>
+                    <li>[ ] Unplug the fan and check the power cord for cuts/damage.</li>
+                    <li>[ ] Spin the blades gently by hand (with power off) to feel stiffness.</li>
+                    <li>[ ] Recommend deeper motor/capacitor testing if basic checks pass.</li>
+                </ul>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 6: Observation Log ("Look, Listen, Feel, Smell")</h4>
+                <p>Copy this table into your notebook and fill it out for a safe item (door hinge, extension cord, hand drill, or cool small engine):</p>
+                <table class="lesson-table">
+                    <tr>
+                        <th>Look</th>
+                        <th>Listen</th>
+                        <th>Feel</th>
+                        <th>Smell</th>
+                    </tr>
+                    <tr>
+                        <td>(Cracks, rust, loose screws?)</td>
+                        <td>(Grinding, rattling, humming?)</td>
+                        <td>(Wobbling, stiffness, heat?)</td>
+                        <td>(Burning insulation, fuel?)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 7: False Alarm vs. Real Fault</h4>
+                <p>Decide if each situation is a <strong>User/Setup Issue</strong> or an <strong>Actual Fault</strong>:</p>
+                <ol>
+                    <li>A power strip isn't giving power because its switch is still OFF.</li>
+                    <li>A hand saw cuts crooked because the blade is bent.</li>
+                    <li>A small tool won't turn on because the wall outlet itself has no power.</li>
+                </ol>
+            </div>
+        `;
+    }
+    else if (page === "assessments") {
+        content.innerHTML = `
+            <span class="badge">Assessments &bull; Set B</span>
+            <h2>Assessments (Set B: Troubleshooting, Safety &amp; Repair Cost Math)</h2>
+
+            <div class="activity-box">
+                <h4>Activity 8: Safe Fix or Call a Pro? (Safety Boundary Sort)</h4>
+                <p>Label each action <strong>Safe Simple Fix</strong> or <strong>Stop &amp; Get Help / Pro</strong>:</p>
+                <ol>
+                    <li>Replacing a worn rubber washer on a cold-water tap (water shut off).</li>
+                    <li>Working inside a live electrical panel box with exposed high-voltage busbars.</li>
+                    <li>Tightening loose handle screws on a hammer or trowel.</li>
+                    <li>Patching a cracked fuel line right next to a hot muffler.</li>
+                    <li>Replacing a blown fuse of the <strong>exact same rating</strong> after unplugging the device.</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 9: Troubleshoot-the-Fix (Spot the Mistake)</h4>
+                <p>Explain why each "fix" is risky or incorrect, and write a safer solution:</p>
+                <ol>
+                    <li>"The plug prong is loose, so I wrapped tape around the loose metal part and shoved it into the outlet."</li>
+                    <li>"The cabinet door scrapes, so I forced it shut harder until the wood splintered."</li>
+                    <li>"The small engine bolts are loose, so I tightened them as hard as possible until one snapped."</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 10: Mini Troubleshooting Flowcharts (If&ndash;Then Chains)</h4>
+                <ul>
+                    <li><strong>Electrical:</strong> <em>If</em> a desk lamp doesn't light up, <em>first check</em> __________. <em>If</em> that is fine, <em>then check</em> __________.</li>
+                    <li><strong>Construction:</strong> <em>If</em> a chair wobbles on a flat floor, <em>first check</em> __________. <em>If</em> tightening doesn't fix it, <em>then</em> __________.</li>
+                </ul>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 11: Tool &amp; PPE Pairing Challenge</h4>
+                <p>Identify the <strong>Tool(s) Needed</strong> and <strong>PPE Needed</strong> for each task:</p>
+                <ol>
+                    <li>Tightening loose screws on a wooden toolbox handle.</li>
+                    <li>Cleaning dirt/debris from a small engine cooling fin or spark plug area (cool engine).</li>
+                    <li>Inspecting and tightening a loose screw terminal on an unplugged appliance plug.</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 12: Cost Components Breakdown</h4>
+                <p>Classify each item as <strong>Parts/Materials</strong>, <strong>Labor/Time</strong>, or <strong>Shop/Service Fee</strong>:</p>
+                <ol>
+                    <li>Replacement switch or hinge screw</li>
+                    <li>Time spent diagnosing and fixing the item</li>
+                    <li>Shop electricity, consumables, or service/travel fee</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 13: Simple Repair Cost Math</h4>
+                <p>Use: <strong>Total Cost = Parts + (Hours &times; Hourly Rate) + Shop Fee</strong></p>
+                <ol>
+                    <li>Parts = &#8369;120; Time = 1.5 hours at &#8369;100/hour; Shop fee = &#8369;30. Find the total.</li>
+                    <li>Parts = &#8369;250; Time = 2 hours at &#8369;120/hour; Shop fee = &#8369;0. Find the total.</li>
+                    <li>You have a &#8369;500 budget. A part costs &#8369;180 and labor is &#8369;140/hour (no extra fee). What is the maximum whole hours of labor you can afford?</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 14: Repair vs. Replace Decision Sheet</h4>
+                <p>Write <strong>Repair</strong> or <strong>Replace</strong> with a 1-sentence reason:</p>
+                <ol>
+                    <li>Broken latch on a sturdy &#8369;1,200 toolbox; latch costs &#8369;65 to fix.</li>
+                    <li>Cracked plastic housing and burnt motor on a cheap &#8369;350 mini-fan; repair estimate is &#8369;400.</li>
+                    <li>Worn brake cable on a bicycle vs. a severely cracked and rusted frame.</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 15: Customer Quote Role-Play</h4>
+                <p>Write a polite 3&ndash;4 sentence explanation to a customer stating: <strong>(1)</strong> what you found during diagnostics, <strong>(2)</strong> how you will fix it safely, and <strong>(3)</strong> how the cost is broken down.</p>
+            </div>
+
+            <button class="btn" onclick="loadSection('interactive-quiz')">Try the 25-Item Interactive Quiz &amp; Cost Math &rarr;</button>
+        `;
+    }
+    else if (page === "enrichment") {
+        content.innerHTML = `
+            <span class="badge">Enrichment &bull; Set C</span>
+            <h2>Enrichment Activities (Set C: Group, Home &amp; Project Tasks)</h2>
+
+            <div class="activity-box">
+                <h4>Activity 16: "Diagnose &amp; Price" Task Cards (6 Classroom Stations)</h4>
+                <p>Rotate through 6 stations (2 Construction, 2 Electrical-Electronics, 2 Automotive/Small Engine). In 5&ndash;7 minutes per station, your group records:</p>
+                <ol>
+                    <li>Probable Root Cause</li>
+                    <li>Safe Simple Fix</li>
+                    <li>Sample Repair Cost Estimate</li>
+                </ol>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 17: Home / School Mini-Audit (Observation Assignment)</h4>
+                <p>With adult or teacher supervision (never touch live wires or hot/running engines), inspect <strong>3 safe items</strong> at home or school and write a 1-page mini-report covering: <em>Item, Observed Condition, Possible Simple Issue, Safe Action, and Estimated Cost</em>.</p>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 18: "Myth vs. Fact" Classroom Quiz Game</h4>
+                <p>Decide whether each statement is a <strong>MYTH</strong> or a <strong>FACT</strong>:</p>
+                <ul>
+                    <li><em>Statement 1:</em> "If a gadget doesn't work, open it immediately before checking the outlet or battery."</li>
+                    <li><em>Statement 2:</em> "Good diagnostics saves time and money by finding the real cause first."</li>
+                    <li><em>Statement 3:</em> "Repair cost only means the price of the spare part."</li>
+                </ul>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 19: Troubleshooting Poster / Infographic</h4>
+                <p>In pairs or small groups, create a visual poster titled <strong>"5 Steps Before You Fix It"</strong> illustrating safety checks, simple diagnostics, safe troubleshooting, proper tools/PPE, and cost estimation.</p>
+            </div>
+
+            <div class="activity-box">
+                <h4>Activity 20: Case Study Challenge ("The &#8369;600 Workshop Dilemma")</h4>
+                <p>A client brings a faulty household/shop item with a strict <strong>&#8369;600 budget</strong>. Your group must diagnose the likely cause, propose a safe fix, compute parts + labor, and decide whether to stay under budget, ask client approval to go over, or decline unsafe work.</p>
+            </div>
+        `;
+    }
+    else if (page === "interactive-quiz") {
+        content.innerHTML = `
+            <span class="badge">Interactive Assessment &bull; Items 1&ndash;25</span>
+            <h2>Interactive Quiz &amp; Repair Cost Math (1 to 25)</h2>
+            <p>Answer items <strong>1 to 25</strong> below, click <strong>Submit Answers</strong> to check your score, or click <strong>Show Answer Key</strong> at the bottom to review the answers.</p>
+
+            <div class="quiz-section-title">Part I: Simple Diagnostics &amp; Troubleshooting (Items 1&ndash;15)</div>
+
+            <div class="quiz-question">
+                <p><strong>1. Checking why a table lamp won't turn on by inspecting the bulb and outlet is an example of:</strong></p>
+                <select id="q1">
+                    <option value="">-- Select Answer --</option>
+                    <option value="diagnostics">Simple Diagnostics</option>
+                    <option value="troubleshooting">Simple Troubleshooting</option>
+                    <option value="shop_fee">Shop Fee</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Tightening loose screws on a wooden cabinet door so it stops dragging belongs to which sector?</strong></p>
+                <select id="q2">
+                    <option value="">-- Select Answer --</option>
+                    <option value="construction">Construction Services</option>
+                    <option value="electrical">Electrical-Electronics Services</option>
+                    <option value="automotive">Automotive &amp; Small Engine Servicing</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>3. Which action is UNSAFE for a Grade 8 learner to perform?</strong></p>
+                <select id="q3">
+                    <option value="">-- Select Answer --</option>
+                    <option value="washer">Replacing a washer on a cold tap with the water shut off</option>
+                    <option value="panel">Working inside a live high-voltage electrical panel box</option>
+                    <option value="screws">Tightening loose handle screws on a hand tool</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>4. The visible or noticeable sign that something is wrong (such as a flickering light or squeaking hinge) is called a:</strong></p>
+                <select id="q4">
+                    <option value="">-- Select Answer --</option>
+                    <option value="symptom">Symptom</option>
+                    <option value="labor_rate">Hourly Labor Rate</option>
+                    <option value="warranty">Warranty</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>5. The actual underlying reason causing a fault (such as a loose wire or worn washer) is the:</strong></p>
+                <select id="q5">
+                    <option value="">-- Select Answer --</option>
+                    <option value="root_cause">Root Cause</option>
+                    <option value="paint_coat">Paint Coat</option>
+                    <option value="invoice">Invoice</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>6. What is the safest first step before checking a plug-in appliance that won't start?</strong></p>
+                <select id="q6">
+                    <option value="">-- Select Answer --</option>
+                    <option value="check_safe">Check power switch/plug/cord safely and unplug before opening</option>
+                    <option value="pry_open">Pry the casing open immediately with a metal screwdriver</option>
+                    <option value="pour_water">Spray water near the motor housing</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>7. A power strip has no output because its switch is turned OFF. This is an example of a:</strong></p>
+                <select id="q7">
+                    <option value="">-- Select Answer --</option>
+                    <option value="user_setup">User / Setup Issue</option>
+                    <option value="structural_collapse">Structural Collapse</option>
+                    <option value="labor_fee">Labor Fee</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>8. Inspecting a cool, turned-off small engine for a dirty spark plug or fuel issue belongs to:</strong></p>
+                <select id="q8">
+                    <option value="">-- Select Answer --</option>
+                    <option value="automotive">Automotive &amp; Small Engine Servicing</option>
+                    <option value="masonry">Masonry &amp; Tile Setting</option>
+                    <option value="painting">Construction Painting</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>9. Cleaning a dirty spark plug and adjusting its gap on a cool engine is an example of:</strong></p>
+                <select id="q9">
+                    <option value="">-- Select Answer --</option>
+                    <option value="troubleshooting">Simple Troubleshooting</option>
+                    <option value="diagnostics">Simple Diagnostics</option>
+                    <option value="shop_fee">Shop Fee</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>10. Why should you NEVER replace a blown fuse with foil, wire, or a much higher amp rating?</strong></p>
+                <select id="q10">
+                    <option value="">-- Select Answer --</option>
+                    <option value="fire_hazard">It removes circuit protection and creates a fire or shock hazard</option>
+                    <option value="faster_charge">It makes batteries charge twice as fast</option>
+                    <option value="cheaper_wood">It makes wood joints stronger</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>11. Which sensory check helps you notice burning plastic or fuel odor?</strong></p>
+                <select id="q11">
+                    <option value="">-- Select Answer --</option>
+                    <option value="smell">Smell</option>
+                    <option value="listen">Listen</option>
+                    <option value="measure">Measure</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>12. Wrapping tape around a loose plug prong and forcing it into an outlet is a:</strong></p>
+                <select id="q12">
+                    <option value="">-- Select Answer --</option>
+                    <option value="unsafe_shortcut">Risky / Unsafe Shortcut</option>
+                    <option value="proper_standard">Proper Industry Standard</option>
+                    <option value="cost_formula">Repair Cost Formula</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>13. Which Personal Protective Equipment (PPE) is best when filing metal or brushing debris?</strong></p>
+                <select id="q13">
+                    <option value="">-- Select Answer --</option>
+                    <option value="eye_protection">Safety Glasses / Goggles</option>
+                    <option value="sunglasses_only">Fashion Sunglasses Only</option>
+                    <option value="slippers">Open Slippers</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>14. Replacing a worn rubber washer on a cold-water faucet after turning off the water supply is a:</strong></p>
+                <select id="q14">
+                    <option value="">-- Select Answer --</option>
+                    <option value="safe_fix">Safe Simple Fix</option>
+                    <option value="pro_only">High-Voltage Panel Task</option>
+                    <option value="symptom">Symptom</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>15. When diagnosing a problem, why should you test or check one simple thing at a time?</strong></p>
+                <select id="q15">
+                    <option value="">-- Select Answer --</option>
+                    <option value="isolate_cause">To clearly identify which cause is actually responsible</option>
+                    <option value="waste_time">To make the repair take as long as possible</option>
+                    <option value="skip_safety">To skip safety checks</option>
+                </select>
+            </div>
+
+            <div class="quiz-section-title">Part II: Repair Service Cost Math &amp; Decisions (Items 16&ndash;25)</div>
+
+            <div class="quiz-question">
+                <p><strong>16. Which formula is used for Total Estimated Repair Cost?</strong></p>
+                <select id="q16">
+                    <option value="">-- Select Answer --</option>
+                    <option value="parts_labor_fee">Parts/Materials + (Hours &times; Hourly Rate) + Shop/Service Fee</option>
+                    <option value="parts_only">Parts/Materials Only</option>
+                    <option value="hours_only">Hours Worked Only</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>17. Cost Math: Parts = &#8369;120; Time = 1.5 hours at &#8369;100/hour; Shop fee = &#8369;30. What is the Total Cost (&#8369;)?</strong></p>
+                <input type="number" id="q17" placeholder="Enter peso amount">
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>18. Cost Math: Parts = &#8369;250; Time = 2 hours at &#8369;120/hour; Shop fee = &#8369;0. What is the Total Cost (&#8369;)?</strong></p>
+                <input type="number" id="q18" placeholder="Enter peso amount">
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>19. Cost Math: A replacement hinge costs &#8369;85 and labor is 1 hour at &#8369;150/hour (no shop fee). What is the Total Cost (&#8369;)?</strong></p>
+                <input type="number" id="q19" placeholder="Enter peso amount">
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>20. Cost Math: A switch costs &#8369;90, labor is 0.5 hour at &#8369;100/hour, and shop fee is &#8369;20. What is the Total Cost (&#8369;)?</strong></p>
+                <input type="number" id="q20" placeholder="Enter peso amount">
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>21. Cost Math: You have a &#8369;500 budget. A part costs &#8369;180 and labor is &#8369;140/hour (no shop fee). What is the maximum whole hours of labor you can afford?</strong></p>
+                <input type="number" id="q21" placeholder="Enter whole hours">
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>22. Cost Math: Parts = &#8369;300; Labor = 2.5 hours at &#8369;100/hour; Shop fee = &#8369;50. What is the Total Cost (&#8369;)?</strong></p>
+                <input type="number" id="q22" placeholder="Enter peso amount">
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>23. A sturdy &#8369;1,200 toolbox has a broken latch that costs &#8369;65 to fix. Should you Repair or Replace?</strong></p>
+                <select id="q23">
+                    <option value="">-- Select Answer --</option>
+                    <option value="repair">Repair</option>
+                    <option value="replace">Replace</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>24. A cheap &#8369;350 mini-fan has a cracked housing and burnt motor, and repair costs &#8369;400. Should you Repair or Replace?</strong></p>
+                <select id="q24">
+                    <option value="">-- Select Answer --</option>
+                    <option value="replace">Replace</option>
+                    <option value="repair">Repair</option>
+                </select>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>25. Time spent by a technician diagnosing and fixing a fault is classified as:</strong></p>
+                <select id="q25">
+                    <option value="">-- Select Answer --</option>
+                    <option value="labor">Labor / Time</option>
+                    <option value="spare_part">Spare Part</option>
+                    <option value="discount">Discount</option>
+                </select>
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn" onclick="checkQuiz()">Submit Answers (1&ndash;25)</button>
+                <button class="btn btn-gold" onclick="toggleAnswerKey()">Show / Hide Answer Key</button>
+            </div>
+
+            <div id="quiz-result" class="score-result"></div>
+
+            <div id="answer-key-box" class="answer-key-box">
+                <h3>Answer Key (Items 1&ndash;25)</h3>
+                <p>Review each answer and cost calculation below:</p>
+                <div class="answer-key-grid">
+                    <div class="answer-key-item"><strong>1.</strong> Simple Diagnostics</div>
+                    <div class="answer-key-item"><strong>2.</strong> Construction Services</div>
+                    <div class="answer-key-item"><strong>3.</strong> Working inside a live high-voltage electrical panel box</div>
+                    <div class="answer-key-item"><strong>4.</strong> Symptom</div>
+                    <div class="answer-key-item"><strong>5.</strong> Root Cause</div>
+                    <div class="answer-key-item"><strong>6.</strong> Check power switch/plug/cord safely &amp; unplug first</div>
+                    <div class="answer-key-item"><strong>7.</strong> User / Setup Issue</div>
+                    <div class="answer-key-item"><strong>8.</strong> Automotive &amp; Small Engine Servicing</div>
+                    <div class="answer-key-item"><strong>9.</strong> Simple Troubleshooting</div>
+                    <div class="answer-key-item"><strong>10.</strong> Removes circuit protection; fire/shock hazard</div>
+                    <div class="answer-key-item"><strong>11.</strong> Smell</div>
+                    <div class="answer-key-item"><strong>12.</strong> Risky / Unsafe Shortcut</div>
+                    <div class="answer-key-item"><strong>13.</strong> Safety Glasses / Goggles</div>
+                    <div class="answer-key-item"><strong>14.</strong> Safe Simple Fix</div>
+                    <div class="answer-key-item"><strong>15.</strong> Clearly identify which cause is responsible</div>
+                    <div class="answer-key-item"><strong>16.</strong> Parts + (Hours &times; Hourly Rate) + Shop/Service Fee</div>
+                    <div class="answer-key-item"><strong>17.</strong> &#8369;300 (&#8369;120 + &#8369;150 + &#8369;30)</div>
+                    <div class="answer-key-item"><strong>18.</strong> &#8369;490 (&#8369;250 + &#8369;240 + &#8369;0)</div>
+                    <div class="answer-key-item"><strong>19.</strong> &#8369;235 (&#8369;85 + &#8369;150)</div>
+                    <div class="answer-key-item"><strong>20.</strong> &#8369;160 (&#8369;90 + &#8369;50 + &#8369;20)</div>
+                    <div class="answer-key-item"><strong>21.</strong> 2 hours (&#8369;500 &minus; &#8369;180 = &#8369;320 left; 2 &times; &#8369;140 = &#8369;280)</div>
+                    <div class="answer-key-item"><strong>22.</strong> &#8369;600 (&#8369;300 + &#8369;250 + &#8369;50)</div>
+                    <div class="answer-key-item"><strong>23.</strong> Repair</div>
+                    <div class="answer-key-item"><strong>24.</strong> Replace</div>
+                    <div class="answer-key-item"><strong>25.</strong> Labor / Time</div>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function checkQuiz() {
+    let score = 0;
+    const total = 25;
+
+    if (document.getElementById("q1").value === "diagnostics") score++;
+    if (document.getElementById("q2").value === "construction") score++;
+    if (document.getElementById("q3").value === "panel") score++;
+    if (document.getElementById("q4").value === "symptom") score++;
+    if (document.getElementById("q5").value === "root_cause") score++;
+    if (document.getElementById("q6").value === "check_safe") score++;
+    if (document.getElementById("q7").value === "user_setup") score++;
+    if (document.getElementById("q8").value === "automotive") score++;
+    if (document.getElementById("q9").value === "troubleshooting") score++;
+    if (document.getElementById("q10").value === "fire_hazard") score++;
+    if (document.getElementById("q11").value === "smell") score++;
+    if (document.getElementById("q12").value === "unsafe_shortcut") score++;
+    if (document.getElementById("q13").value === "eye_protection") score++;
+    if (document.getElementById("q14").value === "safe_fix") score++;
+    if (document.getElementById("q15").value === "isolate_cause") score++;
+    if (document.getElementById("q16").value === "parts_labor_fee") score++;
+    if (Number(document.getElementById("q17").value) === 300) score++;
+    if (Number(document.getElementById("q18").value) === 490) score++;
+    if (Number(document.getElementById("q19").value) === 235) score++;
+    if (Number(document.getElementById("q20").value) === 160) score++;
+    if (Number(document.getElementById("q21").value) === 2) score++;
+    if (Number(document.getElementById("q22").value) === 600) score++;
+    if (document.getElementById("q23").value === "repair") score++;
+    if (document.getElementById("q24").value === "replace") score++;
+    if (document.getElementById("q25").value === "labor") score++;
+
+    const percentage = Math.round((score / total) * 100);
+    const resultBox = document.getElementById("quiz-result");
+    resultBox.style.background = score >= 20 ? "#eaf6ed" : "#fff6e5";
+    resultBox.style.color = score >= 20 ? "#1e7e34" : "#8a5300";
+    resultBox.innerHTML =
+        "Your Score: " + score + " / " + total + " (" + percentage + "%) &mdash; " +
+        (score >= 20
+            ? "Awesome work! You have a strong grasp of diagnostics, troubleshooting, and repair costs."
+            : "Good effort! Click 'Show / Hide Answer Key' below or review the lessons in the Guide Card to improve your score.");
+}
+
+function toggleAnswerKey() {
+    const keyBox = document.getElementById("answer-key-box");
+    if (!keyBox) return;
+    const isVisible = keyBox.style.display === "block";
+    keyBox.style.display = isVisible ? "none" : "block";
+    if (!isVisible) {
+        keyBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+</script>
+
+</body>
+</html>
